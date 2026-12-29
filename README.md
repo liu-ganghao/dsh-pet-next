@@ -5,7 +5,7 @@
 > GitHub 仓库名 **dsh-pet-next**；包名仍是 `dsh-chatting-pet`——它是 DSH 里的插件标识（patch 行、客户端模块 URL、路由前缀都绑定它），故不改。
 >
 > **维护 fork 说明**：本仓库由 liu-ganghao 维护，fork 自 [flhy666/dsh-chatting-pet](https://github.com/flhy666/dsh-chatting-pet) v0.3.3（上游基于 [dsh-pet](https://github.com/PC2005-cloud/dsh-pet)，MIT）。
-> 当前版本 **0.3.4** 适配 DSH **0.3.0-rc.2**：修复 0.2.2-rc.2 起移除的 `ctx.connection.authenticatedUrl`，并声明 `engines.dsh`。
+> 当前版本 **0.3.6** 适配 DSH **0.4.0-rc.1**（`engines.dsh` 下界随运行时版本；0.3 宿主仍可加载）。0.3.4 起修复 0.2.2-rc.2 移除的 `ctx.connection.authenticatedUrl`。
 > 相对上游的改动见 [CHANGELOG.md](CHANGELOG.md)；维护者同步上游的方式见文末「从上游同步」。
 
 - **语音输出**：Edge 神经语音（免费）/ 阿里云百炼（可选，更会表达情绪）
@@ -18,7 +18,7 @@
 
 ## 安装
 
-从本仓库（公开，适配 DSH 0.3）：
+从本仓库（公开，适配 DSH 0.3 / 0.4）：
 
 ```powershell
 dsh plugin --profile desktop add github:liu-ganghao/dsh-pet-next

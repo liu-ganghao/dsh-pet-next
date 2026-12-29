@@ -63,7 +63,8 @@ export function makeFactory(): (require: (mod: string) => any) => any {
     const name = 'pet';
     // commandUi 写成服务依赖（与官方 client-ui-permission-presets 的写法一致）：
     // 让 cordis 等「/」命令入口服务就绪后才 apply 本插件，保证 /pet 装饰必然注册成功。
-    const inject = ['slots', 'locale', 'connection', 'remote', 'remote.commands', 'commandUi'];
+    // 关联服务键自 DSH 0.4 起用 `:`（升级指南 cordis-associate-colon）；`ctx.remote.commands` 属性访问仍保持点号。
+    const inject = ['slots', 'locale', 'connection', 'remote', 'remote:commands', 'commandUi'];
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- DSH 注入的 ctx（locale/slots/webServer 等 service 无静态类型）
     function apply(ctx: any) {
       // 本地化字典（设置页文案）

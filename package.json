@@ -1,7 +1,7 @@
 {
   "name": "dsh-chatting-pet",
-  "version": "0.3.5",
-  "description": "DSH 桌宠（fork 维护版）：适配 DSH 0.3，托盘控制面板（显示/隐藏、语音朗读、音色、打开 DSH、重启、退出），修复 Windows 关机卡住；保留语音输出/闲聊/记忆库/人格/B站/QQ 人设。fork 自 flhy666/dsh-chatting-pet v0.3.3。",
+  "version": "0.3.6",
+  "description": "DSH 桌宠（fork 维护版）：适配 DSH 0.3/0.4，托盘控制面板（显示/隐藏、语音朗读、音色、打开 DSH、重启、退出），修复 Windows 关机卡住；保留语音输出/闲聊/记忆库/人格/B站/QQ 人设。fork 自 flhy666/dsh-chatting-pet v0.3.3。",
   "icon": "assets/logo.png",
   "keywords": [
     "dsh",
@@ -86,7 +86,7 @@
   "license": "MIT",
   "engines": {
     "node": ">=22.12.0",
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.4.0-rc.1"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.135.0",
@@ -108,7 +108,8 @@
         "0.2.0-rc.2": "compatible",
         "0.2.1-rc.2": "compatible",
         "0.2.1-rc.3": "compatible",
-        "0.3.0-rc.2": "compatible"
+        "0.3.0-rc.2": "compatible",
+        "0.4.0-rc.1": "compatible"
       }
     },
     "client": {

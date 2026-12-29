@@ -2,6 +2,15 @@
 
 本文件记录 liu-ganghao 维护版相对上游 [flhy666/dsh-chatting-pet](https://github.com/flhy666/dsh-chatting-pet) 的改动。
 
+## 0.3.6（2026-12-29）
+
+适配 DSH 0.4.0-rc.1。0.3.5 在该版本被拒载（`list_bundles` 报 `incompatible-version`：requirements `engines.dsh: ^0.3.0-rc.2` 不接受运行时 `0.4.0-rc.1`，`rows: []`）。
+
+- **核对**：对照安装包内 `docs/upgrade-guide` 索引 v0.3.0-rc.2 → v0.4.0-alpha.3 全部条目（无 v0.4.0-rc.x 目录），并对 `app.asar` 内 0.4.0-rc.1 源码逐项验证：`@deepseek-ai/dsh-home-paths`/`dsh-credentials`/`dsh-llm` 根入口导出（`resolveDshHome`、`credentialRef`、`BlockAssembler`、`ReasoningEffortId`、`createAssistantMessage`、`createUserMessage`）、`llm.stream`/`resolveModelInfo`/`list*`、`agent/error` 与 `session/event` 事件及 `turn/*`、`tool/call`、`todo/write` 类型、`commands.register`、`webServer.register`、`credentials.resolve`、`deepseekAccount.getBalance`、`connection.authentication`（属性访问，保持点号）、`commandUi.decorate`、`shell.overlay`/`settings.section` slot、`uiWorkspace.openSession`、`remote.commands.execute`、`speech.transcribe` 均存在且形状不变。`llm-type-map-declarations` 仅影响 `declare module` 类型合并，本包未声明；`client-commands`/`input-trigger`/`std:timer`/`agent-loop-create`/`transcript-width-variables`/`agent-request-finish-event` 均不涉及。
+- **声明**：`engines.dsh` 改为 `^0.4.0-rc.1`（下界逐字复制运行时版本含预发布后缀）；`dsh.compatibility.dshReleases` 增加 `0.4.0-rc.1: compatible`。与 0.3.4 相同，`peerDependencies` 里 `@deepseek-ai/dsh-*` 范围刻意不动（DSH 有 `engines.dsh` 时忽略 peer 范围；放宽会让包管理器把副本装进 profile）。
+- **迁移（cordis-associate-colon）**：Cordis 关联服务键自 0.4 起用 `:`，运行时目前仍把 `.` 静默规范化为 `:`，后续破坏性版本会移除。客户端 `inject` 的 `'remote.commands'` → `'remote:commands'`（`src/client/app.ts` 与 `lib/client.js` 同步）；语音识别查找里的 `ctx.get('remote.speech')` / `ctx.inject(['remote.speech'])` → `'remote:speech'`（`lib/client.js` 手工追加的 dsh-pet-voice IIFE，无 src 对应）。`ctx.remote.commands` / `c.remote.speech` 属性访问按指南保持点号。
+- **不变**：`lib/index.js`（宿主半侧）与 `src/host/**` 无需改动。
+
 ## 0.3.5（2026-12-16）
 
 托盘：从"有个图标"变成能用的控制面板。上游 0.3.3 的托盘在 Windows 上实际不可用（图标有、菜单绑不上）；本版把 2026-12-09/10 实机排障时打在 `node_modules` 里的修复正式做进仓库，并补齐控制项。
